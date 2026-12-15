@@ -891,6 +891,90 @@
     upd();
   })();
 
+
+  /* ------------------------------------------------------------------
+     Planes: pago anual + cotizador
+     ------------------------------------------------------------------ */
+  (function pricing() {
+    const r100 = (n) => Math.round(n / 100) * 100;
+    const P = {
+      arranque: { n: "Arranque", p: 149000, min: 1, max: 3, disc: false, kit: null },
+      operacion: { n: "Operación", p: 249000, min: 3, disc: true, kit: null },
+      seguridad: { n: "Seguridad Total", p: 349000, min: 3, disc: true, kit: { n: "cámara doble 4G", c: 1990000, q: 189000 } },
+      red: { n: "Red", p: 299000, min: 15, disc: false, kit: { n: "grabador de 4 cámaras", c: 4490000, q: 419000 } },
+    };
+    const q = { plan: "operacion", n: 5, bill: "m", kit: "cuotas" };
+    const range = $("#qRange");
+    const syncSeg = (id, key, val) => $$("#" + id + " button").forEach((b) => b.classList.toggle("on", b.dataset[key] === val));
+
+    const setBilling = (b) => {
+      q.bill = b;
+      $$(".billing button").forEach((x) => { const on = x.dataset.b === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
+      syncSeg("qBill", "b", b);
+      $$(".plan .p-annual").forEach((el) => {
+        const y = el.querySelector("[data-y]");
+        y.textContent = cop(r100((+y.dataset.y * 10) / 12));
+        el.hidden = b !== "y";
+      });
+    };
+
+    function calc() {
+      const pl = P[q.plan];
+      range.style.setProperty("--p", ((range.value - range.min) / (range.max - range.min)) * 100 + "%");
+      $("#qN").textContent = q.n;
+      let units = q.n, warn = "";
+      if (units < pl.min) { units = pl.min; warn = `El plan ${pl.n} tiene un mínimo de ${pl.min} ambulancias: se cotiza con ${pl.min}.`; }
+      if (pl.max && units > pl.max) warn = `Arranque es para máximo ${pl.max} ambulancias. Con ${units} te conviene el plan Operación.`;
+      $("#qWarn").textContent = warn;
+      $("#qKitF").style.display = pl.kit ? "" : "none";
+
+      const d = pl.disc ? (units >= 31 ? 0.2 : units >= 16 ? 0.15 : units >= 6 ? 0.1 : 0) : 0;
+      const unit = pl.p * (1 - d);
+      const soft = unit * units;
+      const softMonth = q.bill === "y" ? (soft * 10) / 12 : soft;
+      const kitMonth = pl.kit && q.kit === "cuotas" ? pl.kit.q * units : 0;
+      const kitOnce = pl.kit && q.kit === "contado" ? pl.kit.c * units : 0;
+      const total = r100(softMonth + kitMonth);
+      const saveYear = (pl.p - unit) * units * 12 + (q.bill === "y" ? soft * 2 : 0);
+
+      const rows = [
+        [`${units} × plan ${pl.n}`, `${cop(r100(unit))} c/u`],
+        d ? ["Descuento por flota", `−${Math.round(d * 100)} %`] : null,
+        q.bill === "y" ? ["Pago anual (pagas 10 meses)", `${cop(r100(soft * 10))} al año`] : null,
+        kitMonth ? [`Kits de ${pl.kit.n} (12 cuotas)`, `${cop(kitMonth)} al mes`] : null,
+        kitOnce ? [`Kits de ${pl.kit.n} (pago único)`, cop(kitOnce)] : null,
+        ["Instalación y capacitación", "Incluidas"],
+        ["Software por ambulancia al día", cop(r100(softMonth / units / 30))],
+        saveYear > 0 ? ["Ahorro en el año", cop(r100(saveYear))] : null,
+      ].filter(Boolean);
+      $("#qTotal").textContent = cop(total);
+      $("#qRows").innerHTML = rows.map(([a, b]) => `<div class="${a.startsWith("Ahorro") ? "save" : ""}"><span>${a}</span><b>${b}</b></div>`).join("");
+
+      const msg = [
+        "Hola BioSOS 👋 Hice esta cotización en la página:",
+        "",
+        `*Plan:* ${pl.n}`,
+        `*Ambulancias:* ${units}`,
+        `*Pago:* ${q.bill === "y" ? "Anual (2 meses gratis)" : "Mensual"}`,
+        d ? `*Descuento por flota:* ${Math.round(d * 100)} %` : null,
+        pl.kit ? `*Kits de cámaras:* ${q.kit === "cuotas" ? "12 cuotas" : "de contado"}` : null,
+        `*Total mensual estimado:* ${cop(total)}`,
+        kitOnce ? `*Pago único kits:* ${cop(kitOnce)}` : null,
+        "",
+        "Quiero la propuesta formal.",
+      ].filter((x) => x !== null).join("\n");
+      $("#qWa").href = "https://wa.me/573505457420?text=" + encodeURIComponent(msg);
+    }
+
+    $$(".billing button").forEach((x) => x.addEventListener("click", () => { setBilling(x.dataset.b); calc(); }));
+    $$("#qBill button").forEach((x) => x.addEventListener("click", () => { setBilling(x.dataset.b); calc(); }));
+    $$("#qPlan button").forEach((x) => x.addEventListener("click", () => { q.plan = x.dataset.p; syncSeg("qPlan", "p", q.plan); calc(); }));
+    $$("#qKit button").forEach((x) => x.addEventListener("click", () => { q.kit = x.dataset.k; syncSeg("qKit", "k", q.kit); calc(); }));
+    range.addEventListener("input", () => { q.n = +range.value; calc(); });
+    setBilling("m");
+    calc();
+  })();
+
   /* ------------------------------------------------------------------
      FAQ
      ------------------------------------------------------------------ */

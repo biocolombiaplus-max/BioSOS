@@ -791,24 +791,155 @@
 <!-- ========== PLANES ========== -->
 <section class="sec" id="planes" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-index"><span>13 — Planes</span><span>Crece a tu ritmo</span></div>
+    <div class="sec-index"><span>13 — Planes y precios</span><span>Pago mensual · Precios en COP</span></div>
     <div class="sec-head">
       <div>
-        <span class="kicker rv"><b>●</b> Licenciamiento</span>
-        <h2 class="display rv d1">Un plan para cada <span class="accent-c">tamaño de flota.</span></h2>
+        <span class="kicker rv"><b>●</b> Precios publicados, sin sorpresas</span>
+        <h2 class="display rv d1">Precios claros. <span class="accent-c">Sin letra pequeña.</span></h2>
       </div>
-      <p class="lead rv d2">Implementación acompañada, capacitación a tu equipo y migración de datos incluidas. Precio según número de unidades y módulos.</p>
+      <p class="lead rv d2">Pagas mes a mes por cada ambulancia. Implementación, capacitación de tu equipo y migración de datos incluidas en todos los planes.</p>
     </div>
-    <div class="plans">
-      <div class="plan rv"><div class="pt"><span>Plan 01</span></div><h3>Esencial</h3><p class="for">Para empresas que arrancan con 1 a 5 ambulancias.</p><div class="price">Cotización por unidad<small>Pago mensual · sin permanencia mínima</small></div>
-        <ul><li>App SOS para pacientes</li><li>Despacho y seguimiento GPS</li><li>App de tripulación con registro de atención</li><li>Checklist diario de dotación</li><li>Soporte en horario hábil</li></ul>
-        <a href="https://wa.me/573505457420?text=Hola%20BioSOS%20%F0%9F%91%8B%20Quiero%20cotizar%20el%20plan%20Esencial%20para%20mi%20empresa%20de%20ambulancias.%20Tenemos%20___%20ambulancias%20en%20___." target="_blank" rel="noopener" class="btn">Cotizar Esencial <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a></div>
-      <div class="plan pro rv d1"><div class="pt"><span>Plan 02</span><em>Más elegido</em></div><h3>Profesional</h3><p class="for">Para operaciones de 6 a 30 unidades con convenios.</p><div class="price">Cotización por unidad<small>Incluye implementación en sitio</small></div>
-        <ul><li>Todo lo de Esencial</li><li>Telemetría de combustible y mantenimiento</li><li>Alertas de desvío y geocercas</li><li>Botón de pánico y enlace por cuadrante</li><li>Traslados programados y portal de convenios</li><li>RIPS y reportes de habilitación</li><li>Soporte 24/7</li></ul>
-        <a href="https://wa.me/573505457420?text=Hola%20BioSOS%20%F0%9F%91%8B%20Quiero%20cotizar%20el%20plan%20Profesional%20para%20mi%20empresa%20de%20ambulancias.%20Tenemos%20___%20ambulancias%20en%20___." target="_blank" rel="noopener" class="btn btn-red">Cotizar Profesional <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a></div>
-      <div class="plan rv d2"><div class="pt"><span>Plan 03</span></div><h3>Enterprise</h3><p class="for">Para redes regionales, multisede y operación de frontera.</p><div class="price">A la medida<small>Acuerdo de nivel de servicio dedicado</small></div>
-        <ul><li>Todo lo de Profesional</li><li>Multisede y multiciudad</li><li>Marca blanca de la app</li><li>Integraciones con EPS, IPS y ERP</li><li>Analítica avanzada y tableros a medida</li><li>Gerente de cuenta dedicado</li></ul>
-        <a href="https://wa.me/573505457420?text=Hola%20BioSOS%20%F0%9F%91%8B%20Me%20interesa%20el%20plan%20Enterprise%20%28multisede%20/%20frontera%29.%20Quiero%20hablar%20con%20ventas." target="_blank" rel="noopener" class="btn">Hablar con ventas <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a></div>
+
+    <div class="offers rv">
+      <div class="offer o-red"><b>Piloto 30 días</b><span>1 ambulancia en plan Operación por $99.000. Si sigues, se descuenta de tu primer mes.</span></div>
+      <div class="offer"><b>Precio fundador</b><span>Los primeros 10 clientes congelan su precio por 12 meses.</span></div>
+      <div class="offer"><b>Pago anual: 2 meses gratis</b><span>Pagas 10 meses y usas 12.</span></div>
+      <div class="offer"><b>Instalación gratis</b><span>Al firmar 12 meses. Sin permanencia: $150.000 por vehículo.</span></div>
+    </div>
+
+    <div class="billing rv" role="radiogroup" aria-label="Forma de pago">
+      <button class="on" data-b="m" role="radio" aria-checked="true">Pago mensual</button>
+      <button data-b="y" role="radio" aria-checked="false">Pago anual <em>2 meses gratis</em></button>
+    </div>
+
+    <div class="plans plans-4">
+      <article class="plan rv">
+        <div class="pt"><span>Plan 01</span></div>
+        <h3>Arranque</h3>
+        <p class="for">Para empresas que empiezan con 1 a 3 ambulancias y quieren dejar el WhatsApp y el Excel.</p>
+        <div class="price">
+          <span class="p-from">&nbsp;</span>
+          <span class="p-amt" data-m="149000">$149.000</span>
+          <span class="p-unit">por ambulancia al mes</span>
+          <span class="p-annual" hidden>Pagando el año: <b data-y="149000"></b> al mes</span>
+          <small>≈ $4.970 al día · 1 a 3 ambulancias · Sin permanencia</small>
+        </div>
+        <p class="p-hw">Sin equipos: el GPS es el celular de la tripulación</p>
+        <ul><li>App SOS para pacientes con seguimiento en vivo</li><li>Despacho y cola de solicitudes</li><li>Ubicación por el celular de la tripulación</li><li>App de tripulación con registro de atención y firma</li><li>Checklist diario de dotación</li><li>Botón de pánico en la app</li><li>Soporte en horario hábil</li></ul>
+        <a href="https://wa.me/573505457420?text=Hola%20BioSOS%20%F0%9F%91%8B%20Quiero%20el%20plan%20Arranque%20%28%24149.000%20por%20ambulancia%20al%20mes%29.%20Tengo%20___%20ambulancias%20en%20___." target="_blank" rel="noopener" class="btn">Quiero el plan Arranque <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a>
+      </article>
+      <article class="plan pro rv">
+        <div class="pt"><span>Plan 02</span><em>Más elegido</em></div>
+        <h3>Operación</h3>
+        <p class="for">Para operaciones de 3 a 15 ambulancias con convenios y traslados programados.</p>
+        <div class="price">
+          <span class="p-from">&nbsp;</span>
+          <span class="p-amt" data-m="249000">$249.000</span>
+          <span class="p-unit">por ambulancia al mes</span>
+          <span class="p-annual" hidden>Pagando el año: <b data-y="249000"></b> al mes</span>
+          <small>≈ $8.300 al día · Mínimo 3 ambulancias · Permanencia 12 meses</small>
+        </div>
+        <p class="p-hw">GPS 4G vehicular incluido en comodato</p>
+        <ul><li>Todo lo de Arranque</li><li>GPS 4G instalado en cada ambulancia</li><li>Combustible por tanqueos, km y rendimiento</li><li>Mantenimiento preventivo con alertas</li><li>Alertas de desvío de ruta y geocercas</li><li>Botón de pánico físico en cabina</li><li>Traslados programados y convenios</li><li>RIPS y evidencias de la Resolución 3100</li><li>Soporte 24/7</li></ul>
+        <a href="https://wa.me/573505457420?text=Hola%20BioSOS%20%F0%9F%91%8B%20Quiero%20el%20plan%20Operaci%C3%B3n%20%28%24249.000%20por%20ambulancia%20al%20mes%29.%20Tengo%20___%20ambulancias%20en%20___." target="_blank" rel="noopener" class="btn btn-red">Quiero el plan Operación <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a>
+      </article>
+      <article class="plan rv">
+        <div class="pt"><span>Plan 03</span></div>
+        <h3>Seguridad Total</h3>
+        <p class="for">Para empresas que quieren evidencia en video y la máxima protección de su tripulación.</p>
+        <div class="price">
+          <span class="p-from">&nbsp;</span>
+          <span class="p-amt" data-m="349000">$349.000</span>
+          <span class="p-unit">por ambulancia al mes</span>
+          <span class="p-annual" hidden>Pagando el año: <b data-y="349000"></b> al mes</span>
+          <small>≈ $11.630 al día · Mínimo 3 ambulancias · Permanencia 12 meses</small>
+        </div>
+        <p class="p-hw">GPS 4G incluido + kit de cámara doble (aparte)</p>
+        <ul><li>Todo lo de Operación</li><li>Cámara a la vía y a la cabina con video 4G</li><li>El botón de pánico inicia la grabación</li><li>Video en vivo a solicitud de la central</li><li>Clips automáticos de eventos: pánico, frenada brusca, desvío</li><li>Alertas de conducción</li><li>Archivo de video de 30 días</li></ul>
+        <a href="https://wa.me/573505457420?text=Hola%20BioSOS%20%F0%9F%91%8B%20Quiero%20el%20plan%20Seguridad%20Total%20%28%24349.000%20por%20ambulancia%20al%20mes%29.%20Tengo%20___%20ambulancias%20en%20___." target="_blank" rel="noopener" class="btn">Quiero el plan Seguridad Total <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a>
+      </article>
+      <article class="plan rv">
+        <div class="pt"><span>Plan 04</span></div>
+        <h3>Red</h3>
+        <p class="for">Para ESE, hospitales, clínicas y redes multisede o de frontera.</p>
+        <div class="price">
+          <span class="p-from">Desde</span>
+          <span class="p-amt" data-m="299000">$299.000</span>
+          <span class="p-unit">por ambulancia al mes</span>
+          <span class="p-annual" hidden>Pagando el año: <b data-y="299000"></b> al mes</span>
+          <small>≈ $9.970 al día · Desde 15 ambulancias · Permanencia 24 meses</small>
+        </div>
+        <p class="p-hw">GPS avanzado con combustible real + kit de 4 cámaras (aparte)</p>
+        <ul><li>Todo lo de Seguridad Total</li><li>Medición real del tanque de combustible</li><li>4 cámaras, incluido el compartimiento del paciente</li><li>Multisede y multiciudad</li><li>Portal para EPS, IPS y ARL</li><li>App con tu propia marca</li><li>Integraciones con ERP y facturación</li><li>Tableros a medida</li><li>Gerente de cuenta dedicado</li></ul>
+        <a href="https://wa.me/573505457420?text=Hola%20BioSOS%20%F0%9F%91%8B%20Quiero%20el%20plan%20Red%20%28desde%20%24299.000%20por%20ambulancia%20al%20mes%29.%20Tengo%20___%20ambulancias%20en%20___." target="_blank" rel="noopener" class="btn">Quiero el plan Red <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a>
+      </article>
+    </div>
+
+    <div class="pricing-extra">
+      <div class="px-card rv">
+        <h3>Descuentos por tamaño de flota</h3>
+        <p>Aplican a los planes Operación y Seguridad Total, sobre el precio por ambulancia.</p>
+        <div class="tiers">
+          <div><span>1 – 5</span><b>Precio de lista</b></div>
+          <div><span>6 – 15</span><b>−10 %</b></div>
+          <div><span>16 – 30</span><b>−15 %</b></div>
+          <div><span>31 o más</span><b>−20 %</b></div>
+        </div>
+      </div>
+      <div class="px-card rv d1">
+        <h3>Kits de cámaras</h3>
+        <p>Incluyen equipos, instalación y configuración. Se pagan aparte de la mensualidad y quedan a nombre de tu empresa.</p>
+        <div class="kits">
+          <div class="kit"><b>Cámara doble 4G</b><small>Vía + cabina del conductor · para Seguridad Total</small><strong>$1.990.000</strong><span>o 12 cuotas de $189.000</span></div>
+          <div class="kit"><b>Grabador de 4 cámaras 4G</b><small>Frente, cabina, compartimiento del paciente y trasera · para Red</small><strong>$4.490.000</strong><span>o 12 cuotas de $419.000</span></div>
+        </div>
+        <p class="fine">La cámara del compartimiento del paciente graba video sin audio, con aviso visible, archivo de 30 días y acceso restringido, conforme a la Ley 1581 de 2012.</p>
+      </div>
+    </div>
+
+    <div class="quote rv" id="cotizador">
+      <div class="q-in">
+        <span class="kicker"><b>●</b> Cotizador</span>
+        <h3>Arma tu plan en 20 segundos</h3>
+        <div class="field"><label>Plan</label><div class="seg" id="qPlan">
+          <button data-p="arranque">Arranque</button><button data-p="operacion" class="on">Operación</button><button data-p="seguridad">Seguridad Total</button><button data-p="red">Red</button></div></div>
+        <div class="range-f"><label>Número de ambulancias <output id="qN">5</output></label><input type="range" id="qRange" min="1" max="60" value="5" /></div>
+        <div class="field"><label>Forma de pago</label><div class="seg" id="qBill"><button data-b="m" class="on">Mensual</button><button data-b="y">Anual (2 meses gratis)</button></div></div>
+        <div class="field" id="qKitF"><label>Kits de cámaras</label><div class="seg" id="qKit"><button data-k="cuotas" class="on">En 12 cuotas</button><button data-k="contado">De contado</button></div></div>
+        <p class="q-warn" id="qWarn"></p>
+      </div>
+      <div class="q-out">
+        <small>Total mensual estimado</small>
+        <strong id="qTotal">$0</strong>
+        <div class="q-rows" id="qRows"></div>
+        <a class="btn btn-red" id="qWa" href="#" target="_blank" rel="noopener">Enviar esta cotización por WhatsApp <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a>
+        <p class="fine">Valores antes de IVA, si aplica. Cotización de referencia: la propuesta formal se confirma por escrito.</p>
+      </div>
+    </div>
+
+    <details class="compare-plans rv">
+      <summary>Comparar los 4 planes en detalle</summary>
+      <div class="scroll">
+        <table class="cmp-table">
+          <thead><tr><th scope="col">Característica</th><th scope="col">Arranque</th><th scope="col" class="hl">Operación</th><th scope="col">Seguridad Total</th><th scope="col">Red</th></tr></thead>
+          <tbody><tr><th scope="row">App SOS para pacientes</th><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr><tr><th scope="row">Despacho y seguimiento en vivo</th><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr><tr><th scope="row">Ubicación</th><td>Celular</td><td>GPS 4G</td><td>GPS 4G</td><td>GPS avanzado</td></tr><tr><th scope="row">Registro de atención y checklist</th><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr><tr><th scope="row">Combustible y mantenimiento</th><td><span class="dash">—</span></td><td>Por tanqueos</td><td>Por tanqueos</td><td>Medición real</td></tr><tr><th scope="row">Desvío de ruta y geocercas</th><td><span class="dash">—</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr><tr><th scope="row">Botón de pánico</th><td>App</td><td>App + cabina</td><td>+ grabación</td><td>+ grabación</td></tr><tr><th scope="row">Traslados programados y convenios</th><td><span class="dash">—</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span> + portal</td></tr><tr><th scope="row">RIPS y evidencias Res. 3100</th><td><span class="dash">—</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span> + tableros</td></tr><tr><th scope="row">Cámaras</th><td><span class="dash">—</span></td><td>Opcional</td><td>Doble (vía + cabina)</td><td>4 cámaras</td></tr><tr><th scope="row">App con tu marca</th><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="yes">✓</span></td></tr><tr><th scope="row">Soporte</th><td>Horario hábil</td><td>24/7</td><td>24/7</td><td>24/7 + gerente</td></tr><tr><th scope="row">Permanencia</th><td>Ninguna</td><td>12 meses</td><td>12 meses</td><td>24 meses</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+
+    <div class="terms rv">
+      <h3>Condiciones</h3>
+      <ul>
+        <li>Precios en pesos colombianos, por ambulancia y por mes, antes de IVA si aplica. Vigentes para contratos firmados desde diciembre de 2026.</li>
+        <li>El cobro es mensual y anticipado, por transferencia o débito automático. El pago anual se hace al inicio y equivale a 10 mensualidades.</li>
+        <li>El GPS de los planes Operación, Seguridad Total y Red se entrega en comodato: es de BioSOS mientras dure el contrato y se devuelve al terminar. Si no se devuelve, se cobra su valor pendiente.</li>
+        <li>Permanencia: Arranque no tiene. Operación y Seguridad Total, 12 meses. Red, 24 meses. Si terminas antes, pagas el valor pendiente del equipo en comodato.</li>
+        <li>Mínimos por plan: Arranque, 1 a 3 ambulancias; Operación y Seguridad Total, 3; Red, 15.</li>
+        <li>Los descuentos por flota se suman al pago anual. Precio fundador para los primeros 10 clientes: precio congelado 12 meses.</li>
+        <li>Piloto de 30 días: 1 ambulancia en plan Operación por $99.000, abonables al primer mes si continúas. Uno por empresa.</li>
+        <li>Referidos: 1 mes gratis por cada empresa de ambulancias que recomiendes y firme contrato.</li>
+        <li>Incluido en todos los planes: implementación, capacitación de central, tripulación y administrativos, migración de datos y actualizaciones.</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -823,6 +954,8 @@
     </div>
     <div id="faqList">
       <div class="faq-item rv"><button class="faq-q">¿BioSOS reemplaza la Línea 123? <span class="pm">+</span></button><div class="faq-a"><div><p>No. BioSOS es la plataforma tecnológica de tu empresa de ambulancias para recibir, despachar y gestionar sus servicios. Ante una emergencia vital, la Línea 123 sigue siendo el canal oficial, y BioSOS facilita la articulación con el CRUE y las autoridades.</p></div></div></div>
+      <div class="faq-item rv"><button class="faq-q">¿Cuánto cuesta BioSOS? <span class="pm">+</span></button><div class="faq-a"><div><p>Desde $149.000 por ambulancia al mes en el plan Arranque. El plan más elegido, Operación, cuesta $249.000 por ambulancia al mes e incluye el GPS 4G instalado. Pagando el año completo tienes 2 meses gratis, y hay descuentos de hasta el 20 % por tamaño de flota.</p></div></div></div>
+      <div class="faq-item rv"><button class="faq-q">¿El GPS queda siendo mío? <span class="pm">+</span></button><div class="faq-a"><div><p>El GPS se entrega en comodato: lo usas sin pagarlo aparte mientras dure el contrato y se devuelve al terminar. Los kits de cámaras sí los compras (de contado o en 12 cuotas) y quedan a nombre de tu empresa.</p></div></div></div>
       <div class="faq-item rv"><button class="faq-q">¿Necesito instalar GPS nuevos en mis ambulancias? <span class="pm">+</span></button><div class="faq-a"><div><p>Puedes iniciar con la ubicación del celular o tablet de la tripulación y luego integrar dispositivos GPS vehiculares para telemetría avanzada (combustible, ignición, velocidad). Evaluamos los equipos que ya tienes durante la implementación.</p></div></div></div>
       <div class="faq-item rv"><button class="faq-q">¿Cómo ayuda con la habilitación de la Resolución 3100? <span class="pm">+</span></button><div class="faq-a"><div><p>Organiza la evidencia de los estándares aplicables al transporte asistencial (talento humano, dotación, mantenimiento, procesos prioritarios, historia clínica) con alertas de vencimiento y reportes listos para la visita de verificación.</p></div></div></div>
       <div class="faq-item rv"><button class="faq-q">¿Cómo funciona el enlace con los cuadrantes de Policía? <span class="pm">+</span></button><div class="faq-a"><div><p>Al activar el botón de pánico, BioSOS identifica el cuadrante y el CAI más cercano a la ubicación de la ambulancia y entrega a tu central la información georreferenciada para el enlace. La comunicación directa se configura según los convenios y canales disponibles en cada municipio.</p></div></div></div>
