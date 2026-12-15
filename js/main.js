@@ -892,26 +892,6 @@
   })();
 
   /* ------------------------------------------------------------------
-     QR decorativo
-     ------------------------------------------------------------------ */
-  (function qr() {
-    const svg = $("#qr");
-    const r = rng(2026);
-    const N = 29;
-    const finder = (x, y) => (x < 7 && y < 7) || (x >= N - 7 && y < 7) || (x < 7 && y >= N - 7);
-    let d = "";
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-      if (finder(x, y)) continue;
-      if (r() < 0.48) d += `M${x} ${y}h1v1h-1z`;
-    }
-    el("path", { d, fill: "#0a1126" }, svg);
-    [[0, 0], [N - 7, 0], [0, N - 7]].forEach(([x, y]) => {
-      el("rect", { x: x + 0.5, y: y + 0.5, width: 6, height: 6, fill: "none", stroke: "#0a1126", "stroke-width": 1 }, svg);
-      el("rect", { x: x + 2, y: y + 2, width: 3, height: 3, fill: "#ff3355" }, svg);
-    });
-  })();
-
-  /* ------------------------------------------------------------------
      FAQ
      ------------------------------------------------------------------ */
   $$(".faq-item").forEach((it, i) => {
@@ -928,6 +908,7 @@
   /* ------------------------------------------------------------------
      Formulario (sin backend: listo para conectar)
      ------------------------------------------------------------------ */
+  const WA = "573505457420";
   $("#demoForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const form = e.currentTarget;
@@ -938,7 +919,22 @@
       if (bad) ok = false;
     });
     if (!ok) return;
+    const v = (id) => $("#" + id).value.trim();
+    const lines = [
+      "Hola BioSOS 👋 Quiero agendar una demo.",
+      "",
+      `*Nombre:* ${v("fNombre")}`,
+      `*Empresa:* ${v("fEmpresa")}`,
+      `*Cargo:* ${v("fCargo")}`,
+      `*Ambulancias:* ${v("fUnidades")}`,
+      `*Celular:* ${v("fTel")}`,
+    ];
+    if (v("fCiudad")) lines.push(`*Ciudad:* ${v("fCiudad")}`);
+    if (v("fMsg")) lines.push(`*Quiero mejorar:* ${v("fMsg")}`);
+    const url = `https://wa.me/${WA}?text=` + encodeURIComponent(lines.join("\n"));
+    $("#formWa").href = url;
     $("#formOk").classList.add("show");
-    form.querySelector('button[type="submit"]').disabled = true;
+    const w = window.open(url, "_blank", "noopener");
+    if (!w) location.href = url;
   });
 })();
