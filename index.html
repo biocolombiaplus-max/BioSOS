@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BioSOS — Plataforma integral para empresas de ambulancias en Colombia</title>
+  <meta name="description" content="BioSOS: software y app para gestionar empresas de ambulancias en Colombia. Despacho con botón SOS, GPS y telemetría de flota, traslados programados, botón de pánico con enlace a cuadrantes y cumplimiento de la Resolución 3100 de 2019." />
+  <meta name="theme-color" content="#0a1126" />
+  <meta property="og:title" content="BioSOS — Sistema Integral de Emergencias" />
+  <meta property="og:description" content="Ambulancias · Tecnología · Respuesta rápida. La central de operaciones que tu empresa de ambulancias necesita." />
+  <meta property="og:image" content="assets/logo-full.png" />
+  <link rel="icon" type="image/png" href="assets/logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- Iconos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-amb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17V7a1 1 0 0 1 1-1h11v11"/><path d="M14 9h4l4 4v4h-2"/><path d="M14 17h-4"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/><path d="M8 9v4M6 11h4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-fuel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18"/><path d="M3 22h12M6 7h6"/><path d="M15 12h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V9l-3-3"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.6-.6-2.5z"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H17a3.5 3.5 0 0 0 0-7H7a3.5 3.5 0 0 1 0-7h8.5"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-steer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 14v7M10 12H3.5M14 12h6.5"/></symbol>
+    <symbol id="i-steth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v6a5 5 0 0 0 10 0V3"/><path d="M10 14v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></symbol>
+    <symbol id="i-head" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></symbol>
+    <symbol id="i-build" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.3-1.6M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8A15 15 0 0 0 10.7 5M12 20h.01"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></symbol>
+    <symbol id="i-baby" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M10 8h.01M14 8h.01M10.5 10.5a2 2 0 0 0 3 0M7 21l1.5-5h7L17 21"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/><path d="M3.5 12h4l2-3 3 6 2-3h6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v6M9 14h6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 3.1a4 4 0 0 1 0 7.8M22 21a7 7 0 0 0-4-6.3"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2l-2 2 6.4 3.5L6 15H3l-1 1 4 2 2 4 1-1v-3l3.3-3.2 3.5 6.4z"/></symbol>
+    <symbol id="i-event" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M10 21v-5h4v5M12 9v3M10.5 10.5h3"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  </defs>
+</svg>
+
+<div class="topbar"><span class="pulse-dot"></span>¿Emergencia real ahora? Llama a la <strong>Línea 123</strong>. BioSOS es la plataforma tecnológica para empresas de ambulancias · <a href="#contacto">Agenda tu demo</a></div>
+
+<!-- ========== NAV ========== -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#inicio" class="brand" aria-label="BioSOS inicio">
+      <img class="mark" src="assets/logo-mark-light.png" alt="" />
+      <img class="word" src="assets/logo-word-light.png" alt="BioSOS" />
+    </a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#plataforma">Plataforma</a>
+      <a href="#sos">App SOS</a>
+      <a href="#flota">Flota GPS</a>
+      <a href="#seguridad">Seguridad</a>
+      <a href="#roles">Usuarios</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#normativa">Normativa</a>
+      <a href="#planes">Planes</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contacto" class="nav-login">Ingresar</a>
+      <a href="#descarga" class="btn btn-ghost">Descargar app</a>
+      <a href="#contacto" class="btn btn-red">Solicitar demo</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Móvil">
+  <a href="#plataforma">Plataforma</a><a href="#sos">App SOS</a><a href="#flota">Flota GPS</a><a href="#seguridad">Seguridad</a><a href="#roles">Usuarios</a><a href="#servicios">Servicios</a><a href="#normativa">Normativa</a><a href="#planes">Planes</a><a href="#contacto">Solicitar demo</a>
+</nav>
+
+<main>
+
+<!-- ========== HERO ========== -->
+<section class="hero gridbg" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-status rv"><span class="live"></span>Central de operaciones · Colombia &amp; frontera</span>
+      <h1 class="display rv d1">
+        <span class="line">Cada segundo</span>
+        <span class="line">cuenta.<svg class="ekg" viewBox="0 0 120 50" fill="none"><path d="M0 25h34l8-18 10 36 9-30 6 12h53" stroke="#ff3355" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s .6s var(--ease) forwards"/></svg></span>
+        <span class="line"><span class="accent-c">Gestiónalo</span> todo.</span>
+      </h1>
+      <p class="hero-sub rv d2">BioSOS es la plataforma que convierte tu empresa de ambulancias en una central de operaciones inteligente: despacho con un botón, GPS y telemetría de flota, traslados programados, botón de pánico y cumplimiento de la <strong style="color:#fff">Resolución 3100 de 2019</strong> en un solo sistema.</p>
+      <div class="hero-actions rv d3">
+        <a href="#contacto" class="btn btn-red">Agendar demostración <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a>
+        <a href="#sos" class="btn btn-ghost">Ver la app en acción</a>
+      </div>
+      <div class="hero-kpis rv d4">
+        <div><strong data-count="60" data-prefix="&lt;" data-suffix=" s">&lt;60 s</strong><span>meta de asignación de unidad</span></div>
+        <div><strong data-count="24" data-suffix="/7">24/7</strong><span>monitoreo de flota en vivo</span></div>
+        <div><strong data-count="7">7</strong><span>perfiles de usuario conectados</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual rv d2" aria-label="Vista de la consola de despacho">
+      <div class="console">
+        <div class="console-bar"><span class="dots"><i></i><i></i><i></i></span> biosos.central / despacho · Cúcuta AM <span class="tag">● 12 unidades activas</span></div>
+        <svg class="map-svg" id="heroMap" viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice"></svg>
+      </div>
+      <div class="float-card fc-eta">
+        <div class="fc-k">Unidad TAM-07 · ETA</div>
+        <div class="fc-v"><span id="heroEta">06:42</span> <span style="font-size:14px;color:var(--muted-d)">min</span></div>
+        <div class="bar-mini"><i></i></div>
+      </div>
+      <div class="float-card fc-vitals">
+        <div class="fc-k">Paciente · FC</div>
+        <div class="fc-v" style="color:var(--red)"><span id="heroBpm">92</span> <span style="font-size:13px;color:var(--muted-d)">lpm</span></div>
+        <svg viewBox="0 0 150 34" width="150" height="34"><path id="heroEcg" d="" stroke="#ff3355" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="float-card fc-alert">
+        <div class="row">
+          <span class="ico"><svg width="18" height="18"><use href="#i-route"/></svg></span>
+          <div><b>Desvío de ruta detectado</b><small>TAB-03 salió 420 m del corredor asignado · Av. Libertadores</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-label="Marco normativo">
+    <div class="ticker-track">
+      <span class="ticker-item"><i></i>Resolución 3100 de 2019 · Habilitación</span>
+      <span class="ticker-item"><i></i>Transporte Asistencial Básico (TAB)</span>
+      <span class="ticker-item"><i></i>Transporte Asistencial Medicalizado (TAM)</span>
+      <span class="ticker-item"><i></i>NTC 3729 · Ambulancias</span>
+      <span class="ticker-item"><i></i>Ley 1581 de 2012 · Habeas Data</span>
+      <span class="ticker-item"><i></i>Resolución 2275 de 2023 · RIPS</span>
+      <span class="ticker-item"><i></i>Facturación electrónica DIAN</span>
+      <span class="ticker-item"><i></i>Ley 2015 de 2020 · Historia clínica interoperable</span>
+      <span class="ticker-item"><i></i>Resolución 926 de 2017 · SEM</span>
+      <!-- duplicado para bucle continuo -->
+      <span class="ticker-item"><i></i>Resolución 3100 de 2019 · Habilitación</span>
+      <span class="ticker-item"><i></i>Transporte Asistencial Básico (TAB)</span>
+      <span class="ticker-item"><i></i>Transporte Asistencial Medicalizado (TAM)</span>
+      <span class="ticker-item"><i></i>NTC 3729 · Ambulancias</span>
+      <span class="ticker-item"><i></i>Ley 1581 de 2012 · Habeas Data</span>
+      <span class="ticker-item"><i></i>Resolución 2275 de 2023 · RIPS</span>
+      <span class="ticker-item"><i></i>Facturación electrónica DIAN</span>
+      <span class="ticker-item"><i></i>Ley 2015 de 2020 · Historia clínica interoperable</span>
+      <span class="ticker-item"><i></i>Resolución 926 de 2017 · SEM</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROBLEMA ========== -->
+<section class="sec problem">
+  <div class="wrap">
+    <div class="sec-index"><span>01 — El reto</span><span>Operación tradicional vs. BioSOS</span></div>
+    <div class="sec-head">
+      <div>
+        <span class="kicker rv"><b>●</b> Por qué cambiar</span>
+        <h2 class="display rv d1">WhatsApp, planillas y radio <span class="serif-i">no salvan</span> vidas a tiempo.</h2>
+      </div>
+      <p class="lead rv d2">La mayoría de empresas de ambulancias en Colombia todavía despacha por llamadas, controla combustible en Excel y se entera de un desvío cuando ya pasó. BioSOS une todo en una sola fuente de verdad.</p>
+    </div>
+    <div class="compare">
+      <div class="cmp-card cmp-old rv">
+        <span class="kicker">Hoy · operación manual</span>
+        <h3>Despacho a ciegas</h3>
+        <ul class="cmp-list">
+          <li>Solicitudes por llamada y chat sin trazabilidad ni hora exacta.</li>
+          <li>No sabes qué unidad está más cerca ni si está disponible.</li>
+          <li>Combustible y kilometraje registrados a mano, sin control de fugas.</li>
+          <li>Mantenimientos vencidos que se descubren en la visita de habilitación.</li>
+          <li>Historia de atención en papel y facturación RIPS rehecha a mano.</li>
+          <li>Tripulación sin canal de auxilio ante una situación de riesgo.</li>
+        </ul>
+        <div class="cmp-time"><strong>18 min</strong><span>respuesta típica sin sistema*</span></div>
+      </div>
+      <div class="cmp-card cmp-new rv d1">
+        <span class="kicker">Con BioSOS · operación inteligente</span>
+        <h3>Central de mando en tiempo real</h3>
+        <ul class="cmp-list">
+          <li>Botón SOS con geolocalización, datos clínicos y hora registrada al segundo.</li>
+          <li>Asignación automática de la unidad disponible más cercana y adecuada (TAB/TAM).</li>
+          <li>Telemetría de combustible, km, velocidad y conducción por cada vehículo.</li>
+          <li>Plan de mantenimiento preventivo con alertas antes de vencer.</li>
+          <li>Registro de atención digital, firma del paciente y RIPS listos para facturar.</li>
+          <li>Botón de pánico en paciente y conductor con enlace al cuadrante de Policía.</li>
+        </ul>
+        <div class="cmp-time"><strong>&lt; 60 s</strong><span>meta de asignación con BioSOS</span></div>
+      </div>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:18px">*Escenario ilustrativo. Los tiempos reales dependen de la operación, la flota disponible y las condiciones de tráfico de cada ciudad.</p>
+  </div>
+</section>
+
+<!-- ========== PLATAFORMA (BENTO) ========== -->
+<section class="sec" id="plataforma" style="background:var(--paper);padding-top:0">
+  <div class="wrap">
+    <div class="sec-index"><span>02 — Plataforma</span><span>Un ecosistema, cinco módulos</span></div>
+    <div class="sec-head">
+      <div>
+        <span class="kicker rv"><b>●</b> Ecosistema BioSOS</span>
+        <h2 class="display rv d1">Todo lo que mueve una ambulancia, <span class="accent-r">conectado.</span></h2>
+      </div>
+      <p class="lead rv d2">Una plataforma web para la gerencia y la central, una app para la tripulación y otra para pacientes y empresas en convenio. Todas sincronizadas al segundo.</p>
+    </div>
+
+    <div class="bento">
+      <article class="tile t-dark t-a rv">
+        <span class="num">MÓDULO 01</span>
+        <h3>Panel administrativo y gerencial</h3>
+        <p style="max-width:44ch">Indicadores de oportunidad, ocupación de flota, facturación por convenio, nómina de turnos y habilitación. Decisiones con datos, no con intuición.</p>
+        <div class="chips"><span class="chip">KPIs en vivo</span><span class="chip">Facturación y RIPS</span><span class="chip">Turnos</span><span class="chip">Convenios</span></div>
+        <div class="mini-dash">
+          <div class="md-card"><small>Servicios hoy</small><strong data-count="148">148</strong><span class="delta">▲ 12%</span></div>
+          <div class="md-card"><small>T. respuesta</small><strong>7:48</strong><span class="delta">▼ 2:10</span></div>
+          <div class="md-card"><small>Ocupación</small><strong>83%</strong><span class="delta">▲ 6 pts</span></div>
+          <svg class="md-chart" id="bentoChart" viewBox="0 0 600 96" preserveAspectRatio="none"></svg>
+        </div>
+      </article>
+
+      <article class="tile t-red t-b rv d1">
+        <span class="num">MÓDULO 02</span>
+        <h3>App de pacientes con botón SOS</h3>
+        <p>Un toque sostenido envía ubicación, perfil médico y contacto de emergencia a la central. El paciente ve la ambulancia acercarse en el mapa.</p>
+        <div class="chips"><span class="chip">1 botón</span><span class="chip">Seguimiento en vivo</span><span class="chip">Perfil clínico</span></div>
+        <svg class="tile-ill" width="230" height="230" viewBox="0 0 230 230" fill="none" aria-hidden="true">
+          <circle cx="150" cy="150" r="100" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+          <circle cx="150" cy="150" r="70" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+          <circle cx="150" cy="150" r="44" fill="#fff"/>
+          <text x="150" y="160" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="28" fill="#ff3355">SOS</text>
+        </svg>
+      </article>
+
+      <article class="tile t-c rv">
+        <span class="num">MÓDULO 03</span>
+        <h3>GPS y telemetría de flota</h3>
+        <p>Posición, velocidad, combustible, kilómetros, mantenimiento y alertas de desvío de ruta por cada unidad.</p>
+        <div class="chips"><span class="chip">Geocercas</span><span class="chip">Consumo</span><span class="chip">Alertas</span></div>
+      </article>
+
+      <article class="tile t-cyan t-d rv d1">
+        <span class="num">MÓDULO 04</span>
+        <h3>App de tripulación</h3>
+        <p>Conductor y personal asistencial reciben el servicio, navegan, registran la atención y la firma del paciente desde el celular o tablet.</p>
+        <div class="chips"><span class="chip">Checklist diario</span><span class="chip">Registro de atención</span></div>
+      </article>
+
+      <article class="tile t-e rv d2">
+        <span class="num">MÓDULO 05</span>
+        <h3>Portal de convenios</h3>
+        <p>EPS, IPS, ARL, aseguradoras, empresas y eventos solicitan, programan y auditan sus traslados con reportes propios.</p>
+        <div class="chips"><span class="chip">EPS / IPS</span><span class="chip">ARL</span><span class="chip">Empresas</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DEMO SOS ========== -->
+<section class="sec dark sos-sec gridbg" id="sos">
+  <div class="wrap">
+    <div class="sec-index"><span>03 — Demo interactiva</span><span>Mantén presionado el botón</span></div>
+    <div class="sec-head">
+      <div>
+        <span class="kicker rv"><b>●</b> Así lo vive tu paciente</span>
+        <h2 class="display rv d1">Una emergencia, <span class="accent-c">un solo botón.</span></h2>
+      </div>
+      <p class="lead rv d2">Pruébalo: mantén presionado el botón SOS del teléfono durante dos segundos y observa todo lo que BioSOS hace por tu central sin que nadie tenga que marcar un número.</p>
+    </div>
+
+    <div class="sos-grid">
+      <div class="sos-steps sos-side-left">
+        <div class="sos-step" data-step="1"><span class="n">01</span><div><b>Activación segura</b><span>Pulsación sostenida de 2 s para evitar falsas alarmas.</span></div></div>
+        <div class="sos-step" data-step="2"><span class="n">02</span><div><b>Ubicación + perfil clínico</b><span>GPS de alta precisión, alergias, antecedentes y EPS.</span></div></div>
+        <div class="sos-step" data-step="3"><span class="n">03</span><div><b>Triage asistido</b><span>Preguntas rápidas para definir si requiere TAB o TAM.</span></div></div>
+      </div>
+
+      <div>
+        <div class="phone" id="sosPhone">
+          <div class="screen">
+            <!-- Vista inicio -->
+            <div class="scr-view" id="vHome">
+              <div class="scr-status"><span>9:41</span><span>●●● 5G ▮</span></div>
+              <div class="scr-head"><img src="assets/logo-word.png" alt="BioSOS" /><span class="scr-avatar">MP</span></div>
+              <div class="scr-hello"><small>Hola, María Paula</small><h4>¿Necesitas ayuda médica?</h4></div>
+              <div class="scr-loc"><span class="pin"><svg width="14" height="14"><use href="#i-pin"/></svg></span><div><b style="font-size:12.5px">Tu ubicación</b><br><span style="color:var(--muted)">Av. 0 #11-24, Cúcuta · ±4 m</span></div></div>
+              <div class="sos-btn-wrap">
+                <span class="sos-ring"></span><span class="sos-ring r2"></span><span class="sos-ring r3"></span>
+                <svg class="sos-hold" viewBox="0 0 200 200"><circle id="holdCircle" cx="100" cy="100" r="95"/></svg>
+                <button class="sos-btn" id="sosBtn" aria-label="Mantener presionado para solicitar ambulancia"><span><strong>SOS</strong><small>Mantén presionado</small></span></button>
+              </div>
+              <div class="scr-quick">
+                <div><i><svg width="16" height="16"><use href="#i-cal"/></svg></i>Programar traslado</div>
+                <div><i><svg width="16" height="16"><use href="#i-file"/></svg></i>Mi historia</div>
+                <div><i><svg width="16" height="16"><use href="#i-users"/></svg></i>Familia</div>
+              </div>
+              <div class="scr-tabbar">
+                <div class="on"><svg width="20" height="20"><use href="#i-heart"/></svg>SOS</div>
+                <div><svg width="20" height="20"><use href="#i-cal"/></svg>Agenda</div>
+                <div><svg width="20" height="20"><use href="#i-file"/></svg>Servicios</div>
+                <div><svg width="20" height="20"><use href="#i-user"/></svg>Perfil</div>
+              </div>
+            </div>
+            <!-- Vista búsqueda -->
+            <div class="scr-view scr-searching hide" id="vSearch">
+              <div>
+                <div class="radar"><span class="blip" style="left:58%;top:30%"></span><span class="blip" style="left:28%;top:62%;background:var(--cyan);box-shadow:0 0 0 4px rgba(30,216,200,.25)"></span><span class="blip" style="left:70%;top:70%;background:var(--cyan);box-shadow:0 0 0 4px rgba(30,216,200,.25)"></span></div>
+                <h4>Buscando la unidad más cercana</h4>
+                <p>Tu alerta ya llegó a la central BioSOS. No cuelgues, estamos contigo.</p>
+                <div class="log" id="sosLog"></div>
+              </div>
+            </div>
+            <!-- Vista seguimiento -->
+            <div class="scr-view scr-track hide" id="vTrack">
+              <svg class="tmap" id="trackMap" viewBox="0 0 316 420" preserveAspectRatio="xMidYMid slice"></svg>
+              <div class="track-sheet">
+                <div class="grab"></div>
+                <div class="track-eta"><div><small>Tu ambulancia llega en</small><br><strong id="trackEta">4:30</strong></div><span class="track-badge" id="trackBadge">EN CAMINO</span></div>
+                <div class="track-prog"><i id="trackProg"></i></div>
+                <div class="track-unit"><span class="u-ico"><svg width="22" height="22" style="color:var(--cyan)"><use href="#i-amb"/></svg></span><div><b>TAM-07 · Medicalizada</b><small>Placa XYZ-123 · Dr. A. Rincón · Cond. J. Pérez</small></div></div>
+                <div class="track-actions"><div>Llamar</div><div>Chat</div><div class="pan">Pánico</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="sos-under">¿Prefieres verlo automático? <button id="sosAuto">Reproducir demo</button> · <button id="sosReset">Reiniciar</button></p>
+      </div>
+
+      <div class="sos-steps sos-side-right">
+        <div class="sos-step" data-step="4"><span class="n">04</span><div><b>Asignación inteligente</b><span>Unidad libre más cercana, con el tipo de dotación correcto.</span></div></div>
+        <div class="sos-step" data-step="5"><span class="n">05</span><div><b>Seguimiento en vivo</b><span>Ruta, placa, tripulación y tiempo estimado de llegada.</span></div></div>
+        <div class="sos-step" data-step="6"><span class="n">06</span><div><b>Cierre y trazabilidad</b><span>Registro de atención, firma, IPS receptora y RIPS.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FLOTA ========== -->
+<section class="sec dark-2" id="flota">
+  <div class="wrap">
+    <div class="sec-index"><span>04 — Flota y GPS</span><span>Haz clic en cada unidad</span></div>
+    <div class="sec-head">
+      <div>
+        <span class="kicker rv"><b>●</b> Centro de control de flota</span>
+        <h2 class="display rv d1">Cada vehículo, <span class="serif-i">cada litro,</span> cada kilómetro.</h2>
+      </div>
+      <p class="lead rv d2">Telemetría de nivel internacional para que sepas dónde está cada ambulancia, cuánto consume, cuándo le toca mantenimiento y en qué momento se sale de la ruta.</p>
+    </div>
+
+    <div class="fleet-shell rv">
+      <div class="fleet-top" role="tablist">
+        <button class="ftab on" data-view="live" role="tab"><span class="live"></span>Mapa en vivo</button>
+        <button class="ftab" data-view="fuel" role="tab"><svg width="16" height="16"><use href="#i-fuel"/></svg>Combustible y km</button>
+        <button class="ftab" data-view="maint" role="tab"><svg width="16" height="16"><use href="#i-wrench"/></svg>Mantenimiento</button>
+        <button class="ftab" data-view="alerts" role="tab"><svg width="16" height="16"><use href="#i-alert"/></svg>Alertas <span class="badge" id="alertBadge">3</span></button>
+        <span class="clock"><span class="live"></span><span id="fleetClock">--:--:--</span> COT</span>
+      </div>
+
+      <!-- Vista en vivo -->
+      <div class="fleet-view fleet-body on" data-v="live">
+        <div class="fleet-list" id="unitList">
+          <div class="fleet-search"><svg width="14" height="14"><use href="#i-pin"/></svg>Buscar placa, unidad o conductor</div>
+        </div>
+        <div class="fleet-map">
+          <svg id="fleetMap" viewBox="0 0 640 600" preserveAspectRatio="xMidYMid slice"></svg>
+          <div class="deviation-toast" id="devToast"><svg width="20" height="20"><use href="#i-alert"/></svg><div><b>Alerta: desvío de ruta</b><span id="devText">TAB-03 salió del corredor asignado</span></div></div>
+          <div class="map-ctrl"><span>+</span><span>−</span><span>◎</span></div>
+          <div class="map-legend"><span><i style="background:var(--cyan)"></i>En servicio</span><span><i style="background:var(--green)"></i>Disponible</span><span><i style="background:var(--red)"></i>Alerta</span><span><i style="background:var(--amber)"></i>Taller</span></div>
+        </div>
+        <aside class="fleet-panel" id="unitPanel" aria-live="polite"></aside>
+      </div>
+
+      <!-- Vista combustible -->
+      <div class="fleet-view analytics" data-v="fuel">
+        <div class="an-card wide">
+          <h5>Consumo de combustible por unidad <span>Últimos 30 días · galones</span></h5>
+          <svg class="an-chart" id="fuelChart" viewBox="0 0 700 190" preserveAspectRatio="none"></svg>
+        </div>
+        <div class="an-card">
+          <h5>Rendimiento promedio <span>km/gal</span></h5>
+          <div class="big">34.2<em>km/gal</em></div>
+          <span class="delta up">▲ 8.4% vs. mes anterior</span>
+          <svg class="an-chart" id="effChart" viewBox="0 0 300 190" preserveAspectRatio="none" style="height:120px"></svg>
+        </div>
+        <div class="an-card">
+          <h5>Kilómetros recorridos <span>Mes</span></h5>
+          <div class="big" data-count="48620">48.620<em>km</em></div>
+          <span class="delta up">▲ 1.240 servicios cubiertos</span>
+        </div>
+        <div class="an-card">
+          <h5>Consumo anómalo detectado <span>Reglas IA</span></h5>
+          <div class="big" style="color:var(--red)">2<em>eventos</em></div>
+          <span class="delta" style="color:var(--muted-d)">TAB-05: tanqueo sin desplazamiento · TAM-02: ralentí 3 h</span>
+        </div>
+        <div class="an-card">
+          <h5>Costo operativo por km <span>COP</span></h5>
+          <div class="big">$1.870<em>/km</em></div>
+          <span class="delta up">▼ $210 con rutas optimizadas</span>
+        </div>
+      </div>
+
+      <!-- Vista mantenimiento -->
+      <div class="fleet-view analytics" data-v="maint">
+        <div class="an-card wide">
+          <h5>Plan de mantenimiento preventivo <span>Por kilometraje y fecha</span></h5>
+          <div class="maint-list">
+            <div class="maint-item"><b>TAM-07 · Cambio de aceite y filtros</b><span class="tag st-alert">EN 320 KM</span><small>Último: 15.000 km · Próximo: 20.000 km</small></div>
+            <div class="maint-item"><b>TAB-03 · Revisión de frenos</b><span class="tag st-maint">7 DÍAS</span><small>Programado en taller aliado · Cúcuta</small></div>
+            <div class="maint-item"><b>TAB-01 · Revisión técnico-mecánica</b><span class="tag st-free">AL DÍA</span><small>Vence el 12/08/2027</small></div>
+            <div class="maint-item"><b>TAM-02 · Calibración equipo biomédico (monitor y DEA)</b><span class="tag st-maint">15 DÍAS</span><small>Hoja de vida del equipo y certificado de calibración</small></div>
+            <div class="maint-item"><b>TAB-05 · Llantas y alineación</b><span class="tag st-route">AGENDADO</span><small>Desgaste estimado 72% según km recorridos</small></div>
+          </div>
+        </div>
+        <div class="an-card">
+          <h5>Documentos de la flota <span>Vencimientos</span></h5>
+          <div class="maint-list">
+            <div class="maint-item"><b>SOAT</b><span class="tag st-free">12/12</span><small>Todas las unidades vigentes</small></div>
+            <div class="maint-item"><b>Revisión técnico-mecánica</b><span class="tag st-maint">1 POR VENCER</span><small>TAB-04 · 21 días</small></div>
+            <div class="maint-item"><b>Pólizas RC</b><span class="tag st-free">AL DÍA</span><small>Contractual y extracontractual</small></div>
+          </div>
+        </div>
+        <div class="an-card">
+          <h5>Disponibilidad de flota <span>Mes</span></h5>
+          <div class="big">96.4<em>%</em></div>
+          <span class="delta up">▲ Menos horas en taller no programadas</span>
+        </div>
+        <div class="an-card">
+          <h5>Checklist pre-operacional <span>Hoy</span></h5>
+          <div class="big">11/12</div>
+          <span class="delta" style="color:var(--amber)">TAB-04 pendiente: oxígeno portátil</span>
+        </div>
+      </div>
+
+      <!-- Vista alertas -->
+      <div class="fleet-view analytics" data-v="alerts">
+        <div class="an-card wide">
+          <h5>Centro de alertas <span>Tiempo real</span></h5>
+          <div class="alert-feed">
+            <div class="alert-row"><i style="background:var(--red)"></i><div><b>Desvío de ruta · TAB-03</b><small>420 m fuera del corredor · se notificó al coordinador</small></div><time>09:41:12</time></div>
+            <div class="alert-row"><i style="background:var(--red)"></i><div><b>Exceso de velocidad · TAM-02</b><small>96 km/h en zona urbana (límite configurado 80)</small></div><time>09:38:47</time></div>
+            <div class="alert-row"><i style="background:var(--amber)"></i><div><b>Parada no autorizada · TAB-05</b><small>12 min detenida fuera de base</small></div><time>09:22:05</time></div>
+            <div class="alert-row"><i style="background:var(--amber)"></i><div><b>Nivel de oxígeno bajo · TAM-07</b><small>Cilindro principal al 25%</small></div><time>08:57:30</time></div>
+            <div class="alert-row"><i style="background:var(--cyan)"></i><div><b>Entrada a geocerca · Hospital Erasmo Meoz</b><small>TAM-07 llegó a la IPS receptora</small></div><time>08:44:19</time></div>
+          </div>
+        </div>
+        <div class="an-card">
+          <h5>Tipos de alerta configurables</h5>
+          <div class="maint-list">
+            <div class="maint-item"><b>Desvío de ruta y geocercas</b><small>Corredores por servicio, zonas restringidas</small></div>
+            <div class="maint-item"><b>Conducción</b><small>Velocidad, frenadas y aceleraciones bruscas</small></div>
+            <div class="maint-item"><b>Operación</b><small>Paradas, ralentí, apertura de puertas</small></div>
+            <div class="maint-item"><b>Seguridad</b><small>Botón de pánico, desconexión del GPS</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fleet-features">
+      <div class="ff rv"><svg width="28" height="28"><use href="#i-pin"/></svg><b>GPS en tiempo real</b><p>Actualización cada pocos segundos, histórico de recorridos y reproducción de rutas.</p></div>
+      <div class="ff rv d1"><svg width="28" height="28"><use href="#i-fuel"/></svg><b>Control de combustible</b><p>Tanqueos, rendimiento por vehículo y detección de consumos anómalos.</p></div>
+      <div class="ff rv d2"><svg width="28" height="28"><use href="#i-wrench"/></svg><b>Mantenimiento predictivo</b><p>Alertas por km y fecha, hoja de vida del vehículo y del equipo biomédico.</p></div>
+      <div class="ff rv d3"><svg width="28" height="28"><use href="#i-route"/></svg><b>Desvío de ruta</b><p>Corredor esperado por servicio y alerta inmediata si la unidad se sale.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SEGURIDAD / PÁNICO ========== -->
+<section class="sec panic" id="seguridad">
+  <div class="wrap">
+    <div class="sec-index" style="border-color:rgba(255,255,255,.12);color:#8f7f90"><span>05 — Seguridad</span><span>Botón de pánico · Cuadrantes</span></div>
+    <div class="panic-grid">
+      <div>
+        <span class="kicker rv" style="color:#b8a9b8"><b>●</b> Protección para tripulación y pacientes</span>
+        <h2 class="display rv d1" style="margin-top:22px">Si algo sale mal, <span class="accent-r">la ayuda ya sabe dónde estás.</span></h2>
+        <p class="lead rv d2" style="color:#b8a9b8;margin-top:24px">Conductores, personal asistencial y pacientes tienen un botón de pánico silencioso. BioSOS identifica el cuadrante de Policía según la ubicación de la ambulancia y activa el protocolo de enlace.</p>
+        <ol class="panic-flow rv d3">
+          <li><div><b>Activación silenciosa</b><span>Botón físico en cabina, en la app o con patrón de volumen. Sin sonido visible.</span></div></li>
+          <li><div><b>Geolocalización por cuadrante</b><span>Se cruza la posición con el mapa de cuadrantes (MNVCC) y CAI más cercano.</span></div></li>
+          <li><div><b>Enlace con autoridades</b><span>La central recibe ubicación en vivo, placa, tripulación y audio ambiente para coordinar con Policía y Línea 123.</span></div></li>
+          <li><div><b>Seguimiento hasta el cierre</b><span>Evidencia con hora, ruta y grabación para el reporte del incidente.</span></div></li>
+        </ol>
+        <p class="panic-note">La comunicación directa con cuadrantes de la Policía Nacional y la Línea 123 se configura según los convenios y canales disponibles en cada municipio. BioSOS entrega la información georreferenciada lista para el enlace.</p>
+      </div>
+      <div class="panic-stage rv d1">
+        <svg class="pmap" id="panicMap" viewBox="0 0 560 570" preserveAspectRatio="xMidYMid slice"></svg>
+        <div class="panic-hud"><span class="hud-pill" id="panicUnit">TAB-03 · Conductor C. Mora</span><span class="hud-pill" id="panicQuad">Cuadrante —</span></div>
+        <div class="panic-log" id="panicLog"></div>
+        <button class="panic-trigger" id="panicBtn"><span class="pt-ico"><svg width="20" height="20"><use href="#i-shield"/></svg></span><span id="panicLabel">Simular botón de pánico</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ROLES ========== -->
+<section class="sec" id="roles">
+  <div class="wrap">
+    <div class="sec-index"><span>06 — Usuarios</span><span>Siete perfiles, un mismo sistema</span></div>
+    <div class="sec-head">
+      <div>
+        <span class="kicker rv"><b>●</b> Cada quien ve lo que necesita</span>
+        <h2 class="display rv d1">Permisos por rol. <span class="serif-i">Cero</span> caos.</h2>
+      </div>
+      <p class="lead rv d2">Desde el gerente hasta el paciente, cada usuario tiene una experiencia diseñada para su trabajo, con permisos granulares y auditoría de cada acción.</p>
+    </div>
+    <div class="roles-wrap">
+      <div class="role-tabs" id="roleTabs" role="tablist"></div>
+      <div class="role-panel" id="rolePanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROGRAMADOS ========== -->
+<section class="sec" id="programados" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-index"><span>07 — Traslados programados</span><span>Prueba el programador</span></div>
+    <div class="sec-head">
+      <div>
+        <span class="kicker rv"><b>●</b> Agenda inteligente</span>
+        <h2 class="display rv d1">Diálisis, terapias y citas: <span class="accent-r">recogidas a tiempo,</span> siempre.</h2>
+      </div>
+      <p class="lead rv d2">Pacientes, IPS y convenios programan traslados recurrentes. BioSOS optimiza la agenda, asigna unidades sin cruces y avisa al paciente antes de la recogida.</p>
+    </div>
+    <div class="sched">
+      <div class="sched-form rv">
+        <h3>Programar traslado</h3>
+        <div class="field"><label>Motivo</label><div class="seg" id="sMotivo"><button class="on" data-v="Diálisis">Diálisis</button><button data-v="Quimioterapia">Quimioterapia</button><button data-v="Terapia">Terapia</button><button data-v="Alta hospitalaria">Alta hospitalaria</button><button data-v="Cita especialista">Cita especialista</button></div></div>
+        <div class="field"><label>Tipo de unidad</label><div class="seg" id="sTipo"><button class="on" data-v="TAB">Básica · TAB</button><button data-v="TAM">Medicalizada · TAM</button><button data-v="Silla">Silla de ruedas</button></div></div>
+        <div class="field"><label>Días</label><div class="days" id="sDias"><button data-d="0">L</button><button data-d="1" class="on">M</button><button data-d="2">X</button><button data-d="3" class="on">J</button><button data-d="4">V</button><button data-d="5" class="on">S</button><button disabled style="opacity:.3">D</button></div></div>
+        <div class="field"><label>Hora de recogida</label><div class="seg" id="sHora"><button data-h="0">6:00</button><button data-h="1" class="on">7:00</button><button data-h="2">8:00</button><button data-h="3">9:00</button><button data-h="4">10:00</button></div></div>
+        <div class="sched-out" id="sOut"></div>
+      </div>
+      <div class="agenda rv d1">
+        <div class="agenda-head"><h4>Semana operativa</h4><span class="kicker" id="agendaCount">0 traslados</span></div>
+        <div class="agenda-week" id="agenda"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICIOS ========== -->
+<section class="sec" id="servicios" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-index"><span>08 — Servicios</span><span>Todo lo que tu empresa puede ofrecer y gestionar</span></div>
+    <div class="sec-head">
+      <div>
+        <span class="kicker rv"><b>●</b> Portafolio habilitable</span>
+        <h2 class="display rv d1">Cada servicio de tu portafolio, <span class="accent-c">sistematizado.</span></h2>
+      </div>
+      <p class="lead rv d2">BioSOS gestiona los servicios que una empresa de ambulancias puede prestar en Colombia, con flujos, formatos e indicadores propios para cada uno.</p>
+    </div>
+    <div class="services">
+      <article class="svc feat rv"><span class="code"><span>TAM</span><span>01</span></span><svg class="ico"><use href="#i-heart"/></svg><h3>Transporte asistencial medicalizado</h3><p>Pacientes críticos con médico, monitoreo avanzado, ventilación y desfibrilación.</p></article>
+      <article class="svc rv d1"><span class="code"><span>TAB</span><span>02</span></span><svg class="ico"><use href="#i-amb"/></svg><h3>Transporte asistencial básico</h3><p>Traslados de baja y mediana complejidad con tripulación capacitada y dotación básica.</p></article>
+      <article class="svc rv d2"><span class="code"><span>APH</span><span>03</span></span><svg class="ico"><use href="#i-alert"/></svg><h3>Atención prehospitalaria</h3><p>Respuesta a urgencias en vía pública, hogar o empresa con despacho desde la app.</p></article>
+      <article class="svc rv d3"><span class="code"><span>PRG</span><span>04</span></span><svg class="ico"><use href="#i-cal"/></svg><h3>Traslados programados</h3><p>Diálisis, oncología, terapias, altas y citas con agenda y recordatorios.</p></article>
+      <article class="svc rv"><span class="code"><span>INT</span><span>05</span></span><svg class="ico"><use href="#i-swap"/></svg><h3>Traslado interinstitucional</h3><p>Remisiones entre IPS coordinadas con referencia y contrarreferencia.</p></article>
+      <article class="svc rv d1"><span class="code"><span>NEO</span><span>06</span></span><svg class="ico"><use href="#i-baby"/></svg><h3>Traslado neonatal</h3><p>Unidades con incubadora de transporte y personal especializado.</p></article>
+      <article class="svc rv d2"><span class="code"><span>EVT</span><span>07</span></span><svg class="ico"><use href="#i-event"/></svg><h3>Eventos y área protegida</h3><p>Cobertura de eventos masivos, empresas, conjuntos y colegios por contrato.</p></article>
+      <article class="svc rv d3"><span class="code"><span>AER</span><span>08</span></span><svg class="ico"><use href="#i-plane"/></svg><h3>Coordinación aeromédica</h3><p>Enlace terrestre con traslado aéreo: aeropuerto, pista y destino final.</p></article>
+    </div>
+
+    <div class="amb-band rv">
+      <div class="amb-ill">
+        <div class="road"></div>
+        <svg viewBox="0 0 620 260" width="100%" aria-label="Ilustración de ambulancia BioSOS">
+          <defs>
+            <linearGradient id="ambBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6e9f1"/></linearGradient>
+            <linearGradient id="stripe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1ed8c8"/><stop offset=".5" stop-color="#2d5ee0"/><stop offset="1" stop-color="#ff3355"/></linearGradient>
+          </defs>
+          <ellipse cx="310" cy="236" rx="270" ry="10" fill="rgba(10,17,38,.12)"/>
+          <path d="M40 60 h330 a14 14 0 0 1 14 14 v140 H40 a14 14 0 0 1-14-14 V74 a14 14 0 0 1 14-14z" fill="url(#ambBody)" stroke="#cfd4e0" stroke-width="2"/>
+          <path d="M384 92 h92 c16 0 28 8 38 22 l46 62 c6 8 10 16 10 26 v12 H384z" fill="url(#ambBody)" stroke="#cfd4e0" stroke-width="2"/>
+          <path d="M400 104 h70 c10 0 18 5 24 13 l34 48 H400z" fill="#0f1833"/>
+          <path d="M408 112 h58 c7 0 12 3 16 8 l26 37 H408z" fill="#1a2a5a" opacity=".7"/>
+          <rect x="26" y="150" width="558" height="16" fill="url(#stripe)"/>
+          <rect x="26" y="170" width="558" height="4" fill="#0a1126" opacity=".85"/>
+          <rect x="60" y="82" width="90" height="52" rx="8" fill="#0f1833"/>
+          <rect x="66" y="88" width="78" height="20" rx="4" fill="#1a2a5a" opacity=".7"/>
+          <g transform="translate(232 84)"><rect x="0" y="0" width="58" height="58" rx="10" fill="#ff3355"/><path d="M22 10h14v12h12v14H36v12H22V36H10V22h12z" fill="#fff"/></g>
+          <text x="306" y="124" font-family="Archivo, Arial" font-weight="800" font-size="30" fill="#0a1126" letter-spacing="-1">Bio<tspan fill="#ff3355">SOS</tspan></text>
+          <text x="166" y="196" font-family="JetBrains Mono, monospace" font-size="12" fill="#5b6480" letter-spacing="2">AMBULANCIA · TAM-07</text>
+          <rect x="96" y="44" width="120" height="16" rx="6" fill="#0a1126"/>
+          <rect x="100" y="47" width="52" height="10" rx="4" fill="#ff3355"><animate attributeName="opacity" values="1;.2;1" dur=".6s" repeatCount="indefinite"/></rect>
+          <rect x="160" y="47" width="52" height="10" rx="4" fill="#2d5ee0"><animate attributeName="opacity" values=".2;1;.2" dur=".6s" repeatCount="indefinite"/></rect>
+          <rect x="560" y="182" width="22" height="12" rx="3" fill="#ffb547"/>
+          <g><circle cx="130" cy="214" r="30" fill="#0a1126"/><circle cx="130" cy="214" r="14" fill="#9aa3bd"/><circle cx="130" cy="214" r="5" fill="#0a1126"/></g>
+          <g><circle cx="470" cy="214" r="30" fill="#0a1126"/><circle cx="470" cy="214" r="14" fill="#9aa3bd"/><circle cx="470" cy="214" r="5" fill="#0a1126"/></g>
+        </svg>
+      </div>
+      <div>
+        <span class="kicker"><b>●</b> Hoja de vida digital por unidad</span>
+        <h3 style="margin-top:14px">Vehículo, dotación y tripulación, auditables en un clic.</h3>
+        <p>Cada ambulancia tiene su expediente: documentos, dotación por tipo de servicio, equipos biomédicos, mantenimientos y personal asignado por turno.</p>
+        <div class="amb-spec">
+          <div><small>Dotación</small>Inventario por checklist diario</div>
+          <div><small>Biomédicos</small>Calibración y hoja de vida</div>
+          <div><small>Talento humano</small>Certificaciones y vencimientos</div>
+          <div><small>Bioseguridad</small>Limpieza y desinfección registradas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== NORMATIVA ========== -->
+<section class="sec dark gridbg" id="normativa">
+  <div class="wrap">
+    <div class="sec-index"><span>09 — Cumplimiento</span><span>Diseñado para la regulación colombiana</span></div>
+    <div class="sec-head">
+      <div>
+        <span class="kicker rv"><b>●</b> Habilitación sin sustos</span>
+        <h2 class="display rv d1">La norma, convertida en <span class="accent-c">flujos de trabajo.</span></h2>
+      </div>
+      <p class="lead rv d2">BioSOS traduce los requisitos de habilitación y operación en checklists, alertas y reportes, para que llegues a cada visita de la Secretaría de Salud con la evidencia lista.</p>
+    </div>
+    <div class="norm-grid">
+      <div class="norm rv"><span class="ref">RESOLUCIÓN 3100 DE 2019</span><b>Procedimientos y condiciones de habilitación</b><p>Estándares de talento humano, infraestructura, dotación, medicamentos, procesos prioritarios, historia clínica e interdependencia para transporte asistencial.</p><div class="how"><em>En BioSOS</em>Autoevaluación por estándar, evidencias adjuntas y alertas de vencimiento.</div></div>
+      <div class="norm rv d1"><span class="ref">NTC 3729</span><b>Norma técnica de ambulancias</b><p>Requisitos de carrocería, señalización, iluminación y compartimiento del paciente para vehículos de transporte asistencial.</p><div class="how"><em>En BioSOS</em>Ficha técnica por vehículo y checklist de verificación.</div></div>
+      <div class="norm rv d2"><span class="ref">LEY 1581 DE 2012</span><b>Protección de datos personales</b><p>Tratamiento de datos sensibles de salud con autorización, finalidad y seguridad de la información.</p><div class="how"><em>En BioSOS</em>Consentimiento digital, cifrado, roles y registro de accesos.</div></div>
+      <div class="norm rv"><span class="ref">RESOLUCIÓN 2275 DE 2023</span><b>RIPS y factura electrónica en salud</b><p>Registro individual de prestación de servicios como soporte de la factura electrónica.</p><div class="how"><em>En BioSOS</em>Generación de RIPS desde el registro de atención de cada traslado.</div></div>
+      <div class="norm rv d1"><span class="ref">LEY 2015 DE 2020</span><b>Historia clínica electrónica interoperable</b><p>Registro clínico digital del paciente con estándares de interoperabilidad.</p><div class="how"><em>En BioSOS</em>Registro de atención prehospitalaria digital y exportable.</div></div>
+      <div class="norm rv d2"><span class="ref">RESOLUCIÓN 926 DE 2017</span><b>Sistema de Emergencias Médicas (SEM)</b><p>Articulación con centros reguladores (CRUE) y la red de urgencias del territorio.</p><div class="how"><em>En BioSOS</em>Tiempos de cada fase del servicio para reportes y articulación.</div></div>
+    </div>
+
+    <div class="checklist rv">
+      <div>
+        <span class="kicker"><b>●</b> Autodiagnóstico rápido</span>
+        <h3 style="margin-top:14px">¿Qué tan lista está tu empresa?</h3>
+        <div class="score">
+          <div class="score-ring"><svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" stroke="rgba(255,255,255,.1)" stroke-width="8" fill="none"/><circle id="scoreArc" cx="46" cy="46" r="40" stroke="#1ed8c8" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" style="transition:stroke-dashoffset .6s var(--ease)"/></svg><strong id="scoreNum">0%</strong></div>
+          <p id="scoreText">Marca lo que ya tienes sistematizado hoy.</p>
+        </div>
+      </div>
+      <div class="chk-items" id="chkItems">
+        <label class="chk"><input type="checkbox"><span class="box"></span>Despacho con trazabilidad de tiempos</label>
+        <label class="chk"><input type="checkbox"><span class="box"></span>GPS en todas las unidades</label>
+        <label class="chk"><input type="checkbox"><span class="box"></span>Control de combustible por vehículo</label>
+        <label class="chk"><input type="checkbox"><span class="box"></span>Plan de mantenimiento con alertas</label>
+        <label class="chk"><input type="checkbox"><span class="box"></span>Checklist diario de dotación</label>
+        <label class="chk"><input type="checkbox"><span class="box"></span>Registro de atención digital</label>
+        <label class="chk"><input type="checkbox"><span class="box"></span>RIPS generados automáticamente</label>
+        <label class="chk"><input type="checkbox"><span class="box"></span>Botón de pánico para tripulación</label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FRONTERA ========== -->
+<section class="sec dark-2 border-sec" id="frontera">
+  <div class="wrap">
+    <div class="sec-index"><span>10 — Cobertura</span><span>Colombia y la frontera colombo-venezolana</span></div>
+    <div class="border-grid">
+      <div class="border-map rv">
+        <svg id="borderMap" viewBox="0 0 600 500"></svg>
+        <div class="city-card" id="cityCard"></div>
+      </div>
+      <div>
+        <span class="kicker rv"><b>●</b> Hecho para la frontera</span>
+        <h2 class="display rv d1" style="margin-top:22px;font-size:clamp(38px,4.4vw,64px)">Donde la operación es más <span class="accent-r">exigente.</span></h2>
+        <p class="lead rv d2" style="margin-top:22px">Cúcuta, Villa del Rosario, Arauca, Maicao y Puerto Carreño tienen retos únicos: alta demanda, población migrante, corredores largos y cobertura móvil irregular. BioSOS está pensado para eso.</p>
+        <div class="border-feats">
+          <div class="bf rv"><span class="bi"><svg width="22" height="22"><use href="#i-wifi-off"/></svg></span><div><b>Modo sin conexión</b><p>La app de tripulación registra la atención y la ruta sin señal y sincroniza al recuperar cobertura.</p></div></div>
+          <div class="bf rv d1"><span class="bi"><svg width="22" height="22"><use href="#i-globe"/></svg></span><div><b>Atención a población migrante</b><p>Registro con PPT, pasaporte u otros documentos y trazabilidad del pagador para cada servicio.</p></div></div>
+          <div class="bf rv d2"><span class="bi"><svg width="22" height="22"><use href="#i-route"/></svg></span><div><b>Corredores intermunicipales</b><p>Seguimiento en vías largas con puntos de control, geocercas y alertas de parada.</p></div></div>
+        </div>
+        <div class="flagline"><i style="background:#fcd116"></i><i style="background:#003893"></i><i style="background:#ce1126"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BENCHMARK ========== -->
+<section class="sec" id="benchmark">
+  <div class="wrap">
+    <div class="sec-index"><span>11 — Referentes mundiales</span><span>Lo mejor del mundo, adaptado a Colombia</span></div>
+    <div class="sec-head">
+      <div>
+        <span class="kicker rv"><b>●</b> Benchmark internacional</span>
+        <h2 class="display rv d1">Estudiamos las mejores apps de emergencias <span class="serif-i">del mundo.</span></h2>
+      </div>
+      <p class="lead rv d2">Tomamos lo mejor de los sistemas de despacho asistido (CAD), las apps de movilidad con seguimiento en vivo, la telemetría de flotas y los registros clínicos electrónicos prehospitalarios, y lo unimos para la realidad colombiana.</p>
+    </div>
+    <div class="bench rv">
+      <div class="bench-row head"><div>Capacidad</div><div>Software tradicional</div><div>Apps internacionales</div><div class="us"><img src="assets/logo-word-light.png" alt="BioSOS" /></div></div>
+      <div class="bench-row"><div class="feat"><b>Solicitud con un botón</b><small>Ubicación y perfil clínico automáticos</small></div><div class="cell"><span class="no">✕</span>Llamada</div><div class="cell"><span class="yes">✓</span>Sí</div><div class="us"><span class="yes">✓</span>Con triage TAB/TAM</div></div>
+      <div class="bench-row"><div class="feat"><b>Seguimiento estilo app de movilidad</b><small>Paciente ve la unidad en el mapa</small></div><div class="cell"><span class="no">✕</span>No</div><div class="cell"><span class="yes">✓</span>Sí</div><div class="us"><span class="yes">✓</span>Con placa y tripulación</div></div>
+      <div class="bench-row"><div class="feat"><b>Telemetría de combustible y mantenimiento</b><small>Por vehículo y por servicio</small></div><div class="cell"><span class="part">~</span>Módulo aparte</div><div class="cell"><span class="part">~</span>Parcial</div><div class="us"><span class="yes">✓</span>Integrado</div></div>
+      <div class="bench-row"><div class="feat"><b>Botón de pánico con enlace a cuadrantes</b><small>Para tripulación y pacientes</small></div><div class="cell"><span class="no">✕</span>No</div><div class="cell"><span class="part">~</span>Genérico</div><div class="us"><span class="yes">✓</span>Por cuadrante local</div></div>
+      <div class="bench-row"><div class="feat"><b>Habilitación Res. 3100 y RIPS</b><small>Normativa colombiana nativa</small></div><div class="cell"><span class="part">~</span>Manual</div><div class="cell"><span class="no">✕</span>No aplica</div><div class="us"><span class="yes">✓</span>Nativo</div></div>
+      <div class="bench-row"><div class="feat"><b>Modo offline para zonas de frontera</b><small>Sincronización diferida</small></div><div class="cell"><span class="no">✕</span>No</div><div class="cell"><span class="part">~</span>Limitado</div><div class="us"><span class="yes">✓</span>Completo</div></div>
+      <div class="bench-row"><div class="feat"><b>Portal de convenios (EPS, IPS, ARL)</b><small>Solicitudes, auditoría y reportes</small></div><div class="cell"><span class="part">~</span>Correo</div><div class="cell"><span class="no">✕</span>No</div><div class="us"><span class="yes">✓</span>Autogestión</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ROI ========== -->
+<section class="sec" id="roi" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-index"><span>12 — Retorno</span><span>Calcula tu ahorro estimado</span></div>
+    <div class="sec-head">
+      <div>
+        <span class="kicker rv"><b>●</b> Calculadora</span>
+        <h2 class="display rv d1">¿Cuánto te cuesta <span class="accent-r">no tener</span> BioSOS?</h2>
+      </div>
+      <p class="lead rv d2">Mueve los controles con los datos de tu operación y mira un estimado del ahorro mensual en combustible, horas administrativas y glosas evitadas.</p>
+    </div>
+    <div class="roi rv">
+      <div class="roi-in">
+        <div class="range-f"><label>Ambulancias en la flota <output id="oFleet">12</output></label><input type="range" id="rFleet" min="2" max="80" value="12" /></div>
+        <div class="range-f"><label>Servicios al mes <output id="oServ">900</output></label><input type="range" id="rServ" min="50" max="6000" step="50" value="900" /></div>
+        <div class="range-f"><label>Gasto mensual en combustible por unidad (COP) <output id="oFuel">$2.800.000</output></label><input type="range" id="rFuel" min="800000" max="6000000" step="100000" value="2800000" /></div>
+        <div class="range-f"><label>Personas en tareas administrativas <output id="oAdm">4</output></label><input type="range" id="rAdm" min="1" max="30" value="4" /></div>
+      </div>
+      <div class="roi-out">
+        <div class="roi-total"><small>Ahorro mensual estimado</small><strong id="roiTotal">$0</strong></div>
+        <div class="roi-break">
+          <div><span>Combustible (rutas y control de consumo)</span><b id="roiFuel">$0</b></div>
+          <div><span>Horas administrativas liberadas</span><b id="roiAdm">$0</b></div>
+          <div><span>Glosas y servicios no facturados evitados</span><b id="roiGlosa">$0</b></div>
+          <div><span>Ahorro anual proyectado</span><b id="roiYear" style="color:var(--cyan)">$0</b></div>
+        </div>
+        <p class="roi-note">Estimación ilustrativa con supuestos conservadores (8% en combustible, 30% de tiempo administrativo, 2% de facturación recuperada con valor promedio de servicio de $180.000). No constituye una oferta ni garantía de resultados.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DESCARGA ========== -->
+<section class="sec download" id="descarga" style="padding-top:0">
+  <div class="wrap">
+    <div class="dl-card">
+      <div>
+        <span class="kicker" style="color:rgba(255,255,255,.75)"><b style="color:#fff">●</b> Para pacientes, familias y empresas</span>
+        <h2 class="display" style="margin-top:22px">Descarga BioSOS. Ten una ambulancia <span class="serif-i">a un toque.</span></h2>
+        <p>Registra tu perfil médico, agrega a tu familia, programa traslados y, si lo necesitas, pide ayuda con un solo botón.</p>
+        <div class="stores">
+          <a href="#contacto" class="store" aria-label="Disponible próximamente en App Store"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span><small>Próximamente en</small><b>App Store</b></span></a>
+          <a href="#contacto" class="store" aria-label="Disponible próximamente en Google Play"><svg width="24" height="26" viewBox="0 0 24 26"><path d="M1 1.5l12.4 11.6L1 24.6c-.4-.2-.6-.7-.6-1.2V2.7c0-.5.2-1 .6-1.2z" fill="#1ed8c8"/><path d="M17.4 9.3l-4 3.8 4 3.8 4.6-2.6c1.3-.7 1.3-1.8 0-2.5z" fill="#ffb547"/><path d="M1 24.6c.4.2.9.2 1.5-.1l14.9-7.6-4-3.8z" fill="#ff3355"/><path d="M1 1.5c.4-.2.9-.2 1.5.1l14.9 7.7-4 3.8z" fill="#2d5ee0"/></svg><span><small>Próximamente en</small><b>Google Play</b></span></a>
+        </div>
+        <div class="dl-qr">
+          <svg class="qr" id="qr" viewBox="0 0 29 29" shape-rendering="crispEdges" aria-label="Código QR de ejemplo"></svg>
+          <small>Escanea para unirte a la lista de lanzamiento y recibir acceso anticipado.</small>
+        </div>
+      </div>
+      <div class="dl-phones">
+        <div class="phone p1"><div class="screen"><div class="mini-scr" style="background:#f6f7fb">
+          <h6>Mis traslados</h6>
+          <div class="ms-card ms-dark"><b>Diálisis · Mar 7:00</b><small>Unidad TAB-01 asignada</small><div class="bar-mini"><i></i></div></div>
+          <div class="ms-card"><b>Terapia física · Jue 9:00</b><small>Confirmado · Clínica Norte</small></div>
+          <div class="ms-card"><b>Control oncología · Sáb 7:00</b><small>Pendiente de confirmación</small></div>
+          <h6 style="margin-top:6px">Perfil médico</h6>
+          <div class="ms-card"><b>Grupo sanguíneo O+</b><small>Alergia: penicilina · Diabetes tipo 2</small></div>
+          <div class="ms-card"><b>Contacto de emergencia</b><small>Luis P. · Hijo</small></div>
+        </div></div></div>
+        <div class="phone p2"><div class="screen"><div class="mini-scr" style="background:var(--ink);color:#fff">
+          <h6>Turno activo · TAM-07</h6>
+          <div class="ms-card" style="background:#ff3355;color:#fff"><b>NUEVO SERVICIO · PRIORIDAD 1</b><small style="color:rgba(255,255,255,.85)">Dolor torácico · 2.1 km · Barrio Caobos</small></div>
+          <div class="ms-card ms-dark" style="background:#16224a"><b>Checklist pre-operacional</b><small>34/34 ítems · Oxígeno 100%</small></div>
+          <div class="ms-card ms-dark" style="background:#16224a"><b>Combustible</b><small>68% · Rendimiento 33.8 km/gal</small><div class="bar-mini"><i style="width:68%;animation:none"></i></div></div>
+          <div class="ms-card ms-dark" style="background:#16224a"><b>Registro de atención</b><small>Signos vitales · Firma paciente · Fotos</small></div>
+          <div class="ms-card" style="background:#1ed8c8;color:#0a1126;text-align:center"><b>INICIAR NAVEGACIÓN</b></div>
+        </div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PLANES ========== -->
+<section class="sec" id="planes" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-index"><span>13 — Planes</span><span>Crece a tu ritmo</span></div>
+    <div class="sec-head">
+      <div>
+        <span class="kicker rv"><b>●</b> Licenciamiento</span>
+        <h2 class="display rv d1">Un plan para cada <span class="accent-c">tamaño de flota.</span></h2>
+      </div>
+      <p class="lead rv d2">Implementación acompañada, capacitación a tu equipo y migración de datos incluidas. Precio según número de unidades y módulos.</p>
+    </div>
+    <div class="plans">
+      <div class="plan rv"><div class="pt"><span>Plan 01</span></div><h3>Esencial</h3><p class="for">Para empresas que arrancan con 1 a 5 ambulancias.</p><div class="price">Cotización por unidad<small>Pago mensual · sin permanencia mínima</small></div>
+        <ul><li>App SOS para pacientes</li><li>Despacho y seguimiento GPS</li><li>App de tripulación con registro de atención</li><li>Checklist diario de dotación</li><li>Soporte en horario hábil</li></ul>
+        <a href="#contacto" class="btn">Cotizar Esencial <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a></div>
+      <div class="plan pro rv d1"><div class="pt"><span>Plan 02</span><em>Más elegido</em></div><h3>Profesional</h3><p class="for">Para operaciones de 6 a 30 unidades con convenios.</p><div class="price">Cotización por unidad<small>Incluye implementación en sitio</small></div>
+        <ul><li>Todo lo de Esencial</li><li>Telemetría de combustible y mantenimiento</li><li>Alertas de desvío y geocercas</li><li>Botón de pánico y enlace por cuadrante</li><li>Traslados programados y portal de convenios</li><li>RIPS y reportes de habilitación</li><li>Soporte 24/7</li></ul>
+        <a href="#contacto" class="btn btn-red">Cotizar Profesional <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a></div>
+      <div class="plan rv d2"><div class="pt"><span>Plan 03</span></div><h3>Enterprise</h3><p class="for">Para redes regionales, multisede y operación de frontera.</p><div class="price">A la medida<small>Acuerdo de nivel de servicio dedicado</small></div>
+        <ul><li>Todo lo de Profesional</li><li>Multisede y multiciudad</li><li>Marca blanca de la app</li><li>Integraciones con EPS, IPS y ERP</li><li>Analítica avanzada y tableros a medida</li><li>Gerente de cuenta dedicado</li></ul>
+        <a href="#contacto" class="btn">Hablar con ventas <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="sec" id="faq" style="padding-top:0">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="kicker rv"><b>●</b> Preguntas frecuentes</span>
+      <h2 class="display rv d1" style="margin-top:22px;font-size:clamp(38px,4.4vw,60px)">Resolvemos tus dudas antes de la demo.</h2>
+      <a href="#contacto" class="btn rv d2" style="margin-top:30px">Hablar con un asesor <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a>
+    </div>
+    <div id="faqList">
+      <div class="faq-item rv"><button class="faq-q">¿BioSOS reemplaza la Línea 123? <span class="pm">+</span></button><div class="faq-a"><div><p>No. BioSOS es la plataforma tecnológica de tu empresa de ambulancias para recibir, despachar y gestionar sus servicios. Ante una emergencia vital, la Línea 123 sigue siendo el canal oficial, y BioSOS facilita la articulación con el CRUE y las autoridades.</p></div></div></div>
+      <div class="faq-item rv"><button class="faq-q">¿Necesito instalar GPS nuevos en mis ambulancias? <span class="pm">+</span></button><div class="faq-a"><div><p>Puedes iniciar con la ubicación del celular o tablet de la tripulación y luego integrar dispositivos GPS vehiculares para telemetría avanzada (combustible, ignición, velocidad). Evaluamos los equipos que ya tienes durante la implementación.</p></div></div></div>
+      <div class="faq-item rv"><button class="faq-q">¿Cómo ayuda con la habilitación de la Resolución 3100? <span class="pm">+</span></button><div class="faq-a"><div><p>Organiza la evidencia de los estándares aplicables al transporte asistencial (talento humano, dotación, mantenimiento, procesos prioritarios, historia clínica) con alertas de vencimiento y reportes listos para la visita de verificación.</p></div></div></div>
+      <div class="faq-item rv"><button class="faq-q">¿Cómo funciona el enlace con los cuadrantes de Policía? <span class="pm">+</span></button><div class="faq-a"><div><p>Al activar el botón de pánico, BioSOS identifica el cuadrante y el CAI más cercano a la ubicación de la ambulancia y entrega a tu central la información georreferenciada para el enlace. La comunicación directa se configura según los convenios y canales disponibles en cada municipio.</p></div></div></div>
+      <div class="faq-item rv"><button class="faq-q">¿Mis datos y los de mis pacientes están seguros? <span class="pm">+</span></button><div class="faq-a"><div><p>Sí. Cifrado en tránsito y en reposo, control de acceso por rol, registro de auditoría y consentimiento informado según la Ley 1581 de 2012. Tus datos son tuyos y puedes exportarlos cuando quieras.</p></div></div></div>
+      <div class="faq-item rv"><button class="faq-q">¿Cuánto tarda la implementación? <span class="pm">+</span></button><div class="faq-a"><div><p>Una operación típica de hasta 15 unidades puede estar en marcha en pocas semanas, incluyendo configuración, migración de datos y capacitación de central, tripulaciones y administrativos.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACTO ========== -->
+<section class="sec dark gridbg" id="contacto">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="kicker rv"><b>●</b> Demostración personalizada</span>
+      <h2 class="display rv d1" style="margin-top:22px">Lleva tu empresa de ambulancias <span class="accent-c">al siguiente nivel.</span></h2>
+      <p class="lead rv d2" style="margin-top:22px">Agenda una demo de 30 minutos con tu operación real: cuántas unidades tienes, qué convenios manejas y dónde operas. Te mostramos cómo se vería BioSOS en tu empresa.</p>
+      <div class="contact-points">
+        <div class="cp rv"><span class="ci"><svg width="20" height="20"><use href="#i-phone"/></svg></span><div><b>WhatsApp comercial</b><small>Respuesta en horario hábil</small></div></div>
+        <div class="cp rv d1"><span class="ci"><svg width="20" height="20"><use href="#i-mail"/></svg></span><div><b>Correo de ventas</b><small>Propuesta formal en 48 horas</small></div></div>
+        <div class="cp rv d2"><span class="ci"><svg width="20" height="20"><use href="#i-pin"/></svg></span><div><b>Cúcuta · Norte de Santander</b><small>Cobertura nacional y zona de frontera</small></div></div>
+      </div>
+    </div>
+    <form class="form rv d1" id="demoForm" novalidate>
+      <div><label for="fNombre">Nombre completo</label><input id="fNombre" required placeholder="Tu nombre" /></div>
+      <div><label for="fEmpresa">Empresa</label><input id="fEmpresa" required placeholder="Nombre de la empresa" /></div>
+      <div><label for="fCargo">Cargo</label><select id="fCargo"><option>Gerente / Propietario</option><option>Director médico</option><option>Coordinador operativo</option><option>Administrativo / Financiero</option><option>Otro</option></select></div>
+      <div><label for="fUnidades">Número de ambulancias</label><select id="fUnidades"><option>1 a 5</option><option>6 a 15</option><option>16 a 30</option><option>Más de 30</option></select></div>
+      <div><label for="fTel">Celular / WhatsApp</label><input id="fTel" type="tel" required placeholder="+57" /></div>
+      <div><label for="fCiudad">Ciudad</label><input id="fCiudad" placeholder="Ej. Cúcuta" /></div>
+      <div class="full"><label for="fMsg">¿Qué te gustaría mejorar?</label><textarea id="fMsg" placeholder="Despacho, control de combustible, habilitación, convenios..."></textarea></div>
+      <label class="consent full"><input type="checkbox" required id="fOk" /> Autorizo el tratamiento de mis datos personales conforme a la Ley 1581 de 2012 y la política de privacidad de BioSOS.</label>
+      <div class="full"><button class="btn btn-red" type="submit">Solicitar demostración <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></button></div>
+      <div class="form-ok" id="formOk">¡Gracias! Recibimos tu solicitud. Un asesor de BioSOS te contactará muy pronto.</div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="fbrand"><img src="assets/logo-full-light.png" alt="BioSOS — Sistema Integral de Emergencias" /><p>Plataforma integral para empresas de ambulancias: despacho, flota, seguridad, convenios y cumplimiento normativo en Colombia.</p></div>
+      <div><h6>Plataforma</h6><ul><li><a href="#sos">App SOS</a></li><li><a href="#flota">Flota y GPS</a></li><li><a href="#seguridad">Botón de pánico</a></li><li><a href="#programados">Programados</a></li></ul></div>
+      <div><h6>Usuarios</h6><ul><li><a href="#roles">Administradores</a></li><li><a href="#roles">Central</a></li><li><a href="#roles">Tripulación</a></li><li><a href="#roles">Convenios</a></li></ul></div>
+      <div><h6>Empresa</h6><ul><li><a href="#normativa">Normativa</a></li><li><a href="#frontera">Cobertura</a></li><li><a href="#planes">Planes</a></li><li><a href="#faq">Preguntas</a></li></ul></div>
+      <div><h6>Legal</h6><ul><li><a href="#contacto">Política de datos</a></li><li><a href="#contacto">Términos de uso</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year">2026</span> BioSOS · Sistema Integral de Emergencias. Todos los derechos reservados.</span><span>Ambulancias · Tecnología · Respuesta rápida</span></div>
+    <div class="footer-giant" aria-hidden="true">BioSOS</div>
+  </div>
+</footer>
+
+<a href="#sos" class="fab-sos" aria-label="Probar la demo del botón SOS"><span class="fi"><svg width="18" height="18"><use href="#i-heart"/></svg></span><span class="t">Probar SOS</span></a>
+
+<script src="js/main.js"></script>
+</body>
+</html>
